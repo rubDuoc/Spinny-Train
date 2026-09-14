@@ -1,4 +1,4 @@
-package com.example.spinnytrain.ui.inicio
+package com.example.spinnytrain.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -23,8 +23,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.spinnytrain.data.RepositorioEntrenamientos
 import com.example.spinnytrain.data.Usuario
-import com.example.spinnytrain.data.entrenamientosDemo
 import com.example.spinnytrain.data.golpesDemo
 
 @Composable
@@ -70,7 +70,7 @@ fun InicioScreen(
                 modifier = Modifier.weight(1f),
             )
             TarjetaContador(
-                cantidad = entrenamientosDemo.size,
+                cantidad = RepositorioEntrenamientos.todos.size,
                 etiqueta = "Entrenamientos",
                 modifier = Modifier.weight(1f),
             )

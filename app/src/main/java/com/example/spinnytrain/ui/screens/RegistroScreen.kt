@@ -1,4 +1,4 @@
-package com.example.spinnytrain.ui.registro
+package com.example.spinnytrain.ui.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.example.spinnytrain.ui.components.MensajeAlerta
+import com.example.spinnytrain.ui.components.TipoMensaje
 
 @Composable
 fun RegistroScreen(onIrALogin: () -> Unit) {
@@ -83,9 +85,9 @@ fun RegistroScreen(onIrALogin: () -> Unit) {
         )
 
         mensajeConfirmacion?.let { mensaje ->
-            Text(
-                text = mensaje,
-                color = MaterialTheme.colorScheme.primary,
+            MensajeAlerta(
+                mensaje = mensaje,
+                tipo = TipoMensaje.CONFIRMACION,
                 modifier = Modifier.padding(top = 12.dp),
             )
         }

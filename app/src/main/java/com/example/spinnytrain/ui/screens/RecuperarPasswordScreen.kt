@@ -1,4 +1,4 @@
-package com.example.spinnytrain.ui.recuperar
+package com.example.spinnytrain.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -21,6 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.example.spinnytrain.ui.components.MensajeAlerta
+import com.example.spinnytrain.ui.components.TipoMensaje
 import com.example.spinnytrain.R
 
 @Composable
@@ -54,9 +56,9 @@ fun RecuperarPasswordScreen(onIrALogin: () -> Unit) {
         )
 
         mensajeConfirmacion?.let { mensaje ->
-            Text(
-                text = mensaje,
-                color = MaterialTheme.colorScheme.primary,
+            MensajeAlerta(
+                mensaje = mensaje,
+                tipo = TipoMensaje.CONFIRMACION,
                 modifier = Modifier.padding(top = 12.dp),
             )
         }

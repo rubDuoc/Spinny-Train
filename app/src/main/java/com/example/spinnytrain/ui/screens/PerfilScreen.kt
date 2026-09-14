@@ -1,4 +1,4 @@
-package com.example.spinnytrain.ui.perfil
+package com.example.spinnytrain.ui.screens
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,14 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,8 +22,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.spinnytrain.data.Usuario
 import com.example.spinnytrain.data.golpesDemo
+import com.example.spinnytrain.data.nivelesDeJuego
+import com.example.spinnytrain.ui.components.ListaDesplegable
 
-private val nivelesDeJuego = listOf("Principiante", "Intermedio", "Avanzado")
 private val manosHabiles = listOf("Diestro", "Zurdo")
 
 @Composable
@@ -53,9 +47,10 @@ fun PerfilScreen(usuario: Usuario) {
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(top = 24.dp),
         )
-        SelectorNivelDeJuego(
-            nivelSeleccionado = nivelSeleccionado,
-            onNivelSeleccionado = { nivelSeleccionado = it },
+        ListaDesplegable(
+            opciones = nivelesDeJuego,
+            seleccionada = nivelSeleccionado,
+            onSeleccionar = { nivelSeleccionado = it },
         )
 
         Text(
@@ -91,45 +86,6 @@ fun PerfilScreen(usuario: Usuario) {
                     onCheckedChange = { marcado -> golpesDominados[golpe.nombre] = marcado },
                 )
                 Text(text = golpe.nombre)
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun SelectorNivelDeJuego(
-    nivelSeleccionado: String,
-    onNivelSeleccionado: (String) -> Unit,
-) {
-    var desplegado by remember { mutableStateOf(false) }
-
-    ExposedDropdownMenuBox(
-        expanded = desplegado,
-        onExpandedChange = { desplegado = it },
-    ) {
-        OutlinedTextField(
-            value = nivelSeleccionado,
-            onValueChange = {},
-            readOnly = true,
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = desplegado) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled = true),
-        )
-
-        DropdownMenu(
-            expanded = desplegado,
-            onDismissRequest = { desplegado = false },
-        ) {
-            nivelesDeJuego.forEach { nivel ->
-                DropdownMenuItem(
-                    text = { Text(nivel) },
-                    onClick = {
-                        onNivelSeleccionado(nivel)
-                        desplegado = false
-                    },
-                )
             }
         }
     }

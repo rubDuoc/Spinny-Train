@@ -7,6 +7,8 @@ import androidx.compose.runtime.Composable
 private val EsquemaSpinnyTrain = darkColorScheme(
     primary = RojoSpinny,
     onPrimary = Blanco,
+    primaryContainer = GrisTarjeta,
+    onPrimaryContainer = Blanco,
     secondary = GrisTexto,
     onSecondary = NegroFondo,
     secondaryContainer = GrisTarjeta,
@@ -20,8 +22,12 @@ private val EsquemaSpinnyTrain = darkColorScheme(
     surfaceContainer = GrisSuperficie,
     surfaceVariant = GrisTarjeta,
     onSurfaceVariant = GrisTexto,
+    inverseSurface = GrisTarjeta,
+    inverseOnSurface = Blanco,
     error = RojoError,
     onError = Blanco,
+    errorContainer = RojoOscuro,
+    onErrorContainer = Blanco,
     outline = GrisTexto,
 )
 

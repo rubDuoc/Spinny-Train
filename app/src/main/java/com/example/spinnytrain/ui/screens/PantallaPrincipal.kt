@@ -1,4 +1,4 @@
-package com.example.spinnytrain.ui.principal
+package com.example.spinnytrain.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -29,10 +29,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.spinnytrain.R
 import com.example.spinnytrain.data.Usuario
-import com.example.spinnytrain.ui.entrenamientos.EntrenamientosScreen
-import com.example.spinnytrain.ui.golpes.GolpesScreen
-import com.example.spinnytrain.ui.inicio.InicioScreen
-import com.example.spinnytrain.ui.perfil.PerfilScreen
 
 private data class PestanaPrincipal(
     val etiqueta: String,
@@ -58,6 +54,7 @@ fun PantallaPrincipal(
     usuario: Usuario,
     onSeleccionarGolpe: (Int) -> Unit,
     onSeleccionarEntrenamiento: (Int) -> Unit,
+    onCrearEntrenamiento: () -> Unit,
 ) {
     var pestanaSeleccionada by remember { mutableIntStateOf(INDICE_INICIO) }
 
@@ -94,6 +91,7 @@ fun PantallaPrincipal(
                 INDICE_GOLPES -> GolpesScreen(onSeleccionarGolpe = onSeleccionarGolpe)
                 INDICE_ENTRENAMIENTOS -> EntrenamientosScreen(
                     onSeleccionarEntrenamiento = onSeleccionarEntrenamiento,
+                    onCrearEntrenamiento = onCrearEntrenamiento,
                 )
                 else -> PerfilScreen(usuario)
             }

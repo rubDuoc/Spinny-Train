@@ -1,4 +1,4 @@
-package com.example.spinnytrain.ui.entrenamientos
+package com.example.spinnytrain.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -22,10 +23,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.spinnytrain.data.Entrenamiento
-import com.example.spinnytrain.data.entrenamientosDemo
+import com.example.spinnytrain.data.RepositorioEntrenamientos
 
 @Composable
-fun EntrenamientosScreen(onSeleccionarEntrenamiento: (Int) -> Unit) {
+fun EntrenamientosScreen(
+    onSeleccionarEntrenamiento: (Int) -> Unit,
+    onCrearEntrenamiento: () -> Unit,
+) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -40,9 +44,20 @@ fun EntrenamientosScreen(onSeleccionarEntrenamiento: (Int) -> Unit) {
             )
         }
 
-        items(entrenamientosDemo.indices.toList()) { indice ->
+        item {
+            Button(
+                onClick = onCrearEntrenamiento,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("Nuevo entrenamiento")
+            }
+        }
+
+        val entrenamientos = RepositorioEntrenamientos.todos
+
+        items(entrenamientos.indices.toList()) { indice ->
             FilaEntrenamiento(
-                entrenamiento = entrenamientosDemo[indice],
+                entrenamiento = entrenamientos[indice],
                 onClick = { onSeleccionarEntrenamiento(indice) },
             )
         }
@@ -68,7 +83,7 @@ private fun FilaEntrenamiento(entrenamiento: Entrenamiento, onClick: () -> Unit)
                 )
 
                 Text(
-                    text = "Calentamiento: ${entrenamiento.calentamiento}",
+                    text = entrenamiento.calentamiento.resumen(),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,

@@ -1,20 +1,20 @@
 package com.example.spinnytrain.data
 
-data class Esquema(
-    val nombre: String,
-    val descripcion: String,
-)
+const val MINUTOS_DE_CALENTAMIENTO = 10
 
 data class Entrenamiento(
     val nombre: String,
-    val calentamiento: String,
+    val calentamiento: Calentamiento,
     val esquemas: List<Esquema>,
 )
 
 val entrenamientosDemo = listOf(
     Entrenamiento(
         nombre = "Derecho y revés en 3 puntos",
-        calentamiento = "10 minutos de golpes planos de derecho y revés con un compañero, o sombras si entrena solo.",
+        calentamiento = Calentamiento(
+            "10 minutos de golpes planos de derecho y revés con un compañero, o sombras si entrena solo.",
+            MINUTOS_DE_CALENTAMIENTO,
+        ),
         esquemas = listOf(
             Esquema(
                 "3 puntos de derecho",
@@ -36,7 +36,10 @@ val entrenamientosDemo = listOf(
     ),
     Entrenamiento(
         nombre = "Desplazamientos de revés y salida con corte",
-        calentamiento = "10 minutos de golpes planos de derecho y revés con un compañero, o sombras si entrena solo.",
+        calentamiento = Calentamiento(
+            "10 minutos de golpes planos de derecho y revés con un compañero, o sombras si entrena solo.",
+            MINUTOS_DE_CALENTAMIENTO,
+        ),
         esquemas = listOf(
             Esquema(
                 "Medio cuerpo afuera",

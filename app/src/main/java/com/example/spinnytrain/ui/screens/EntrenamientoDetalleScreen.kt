@@ -1,4 +1,4 @@
-package com.example.spinnytrain.ui.entrenamientos
+package com.example.spinnytrain.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -38,7 +39,11 @@ import com.example.spinnytrain.data.Esquema
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EntrenamientoDetalleScreen(entrenamiento: Entrenamiento, onVolver: () -> Unit) {
+fun EntrenamientoDetalleScreen(
+    entrenamiento: Entrenamiento,
+    onVolver: () -> Unit,
+    onPlanificar: () -> Unit,
+) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -64,10 +69,19 @@ fun EntrenamientoDetalleScreen(entrenamiento: Entrenamiento, onVolver: () -> Uni
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(
-                    text = "Calentamiento: ${entrenamiento.calentamiento}",
+                    text = entrenamiento.calentamiento.resumen(),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(16.dp),
                 )
+            }
+
+            Button(
+                onClick = onPlanificar,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 16.dp),
+            ) {
+                Text("Planificar sesión")
             }
 
             Text(
