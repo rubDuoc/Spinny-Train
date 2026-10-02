@@ -6,7 +6,12 @@ data class Entrenamiento(
     val nombre: String,
     val calentamiento: Calentamiento,
     val esquemas: List<Esquema>,
-)
+    val id: Long = 0,
+    val usuarioId: Long? = null,
+) {
+    val esDelClub: Boolean
+        get() = usuarioId == null
+}
 
 val entrenamientosDemo = listOf(
     Entrenamiento(

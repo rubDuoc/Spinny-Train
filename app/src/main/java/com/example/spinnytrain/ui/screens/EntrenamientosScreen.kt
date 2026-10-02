@@ -27,7 +27,7 @@ import com.example.spinnytrain.data.RepositorioEntrenamientos
 
 @Composable
 fun EntrenamientosScreen(
-    onSeleccionarEntrenamiento: (Int) -> Unit,
+    onSeleccionarEntrenamiento: (Long) -> Unit,
     onCrearEntrenamiento: () -> Unit,
 ) {
     LazyColumn(
@@ -53,12 +53,10 @@ fun EntrenamientosScreen(
             }
         }
 
-        val entrenamientos = RepositorioEntrenamientos.todos
-
-        items(entrenamientos.indices.toList()) { indice ->
+        items(RepositorioEntrenamientos.todos) { entrenamiento ->
             FilaEntrenamiento(
-                entrenamiento = entrenamientos[indice],
-                onClick = { onSeleccionarEntrenamiento(indice) },
+                entrenamiento = entrenamiento,
+                onClick = { onSeleccionarEntrenamiento(entrenamiento.id) },
             )
         }
     }

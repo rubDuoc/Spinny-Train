@@ -19,6 +19,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -28,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.spinnytrain.R
+import com.example.spinnytrain.data.RepositorioEntrenamientos
 import com.example.spinnytrain.data.Usuario
 
 private data class PestanaPrincipal(
@@ -53,10 +55,15 @@ private val pestanas = listOf(
 fun PantallaPrincipal(
     usuario: Usuario,
     onSeleccionarGolpe: (Int) -> Unit,
-    onSeleccionarEntrenamiento: (Int) -> Unit,
+    onSeleccionarEntrenamiento: (Long) -> Unit,
     onCrearEntrenamiento: () -> Unit,
+    onCerrarSesion: () -> Unit,
 ) {
     var pestanaSeleccionada by remember { mutableIntStateOf(INDICE_INICIO) }
+
+    LaunchedEffect(usuario.id) {
+        RepositorioEntrenamientos.refrescar(usuario.id)
+    }
 
     Scaffold(
         topBar = {
@@ -93,7 +100,7 @@ fun PantallaPrincipal(
                     onSeleccionarEntrenamiento = onSeleccionarEntrenamiento,
                     onCrearEntrenamiento = onCrearEntrenamiento,
                 )
-                else -> PerfilScreen(usuario)
+                else -> PerfilScreen(usuario = usuario, onCerrarSesion = onCerrarSesion)
             }
         }
     }

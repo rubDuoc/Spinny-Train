@@ -20,7 +20,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.example.spinnytrain.data.LARGO_MINIMO_CONTRASENA
+import com.example.spinnytrain.data.local.BaseDeDatos
 import com.example.spinnytrain.ui.components.MensajeAlerta
 import com.example.spinnytrain.ui.components.TipoMensaje
 import com.example.spinnytrain.R
@@ -28,7 +31,28 @@ import com.example.spinnytrain.R
 @Composable
 fun RecuperarPasswordScreen(onIrALogin: () -> Unit) {
     var usuarioOCorreo by remember { mutableStateOf("") }
+    var contrasenaNueva by remember { mutableStateOf("") }
     var mensajeConfirmacion by remember { mutableStateOf<String?>(null) }
+    var mensajeError by remember { mutableStateOf<String?>(null) }
+
+    fun cambiarContrasena() {
+        if (contrasenaNueva.length < LARGO_MINIMO_CONTRASENA) {
+            mensajeConfirmacion = null
+            mensajeError = "La contraseña debe tener al menos $LARGO_MINIMO_CONTRASENA caracteres"
+            return
+        }
+
+        val usuario = BaseDeDatos.usuarios.buscarPorNombreUsuarioOCorreo(usuarioOCorreo)
+        if (usuario == null) {
+            mensajeConfirmacion = null
+            mensajeError = "No encontramos ninguna cuenta con ese usuario o correo"
+            return
+        }
+
+        BaseDeDatos.usuarios.actualizarContrasena(usuario.id, contrasenaNueva)
+        mensajeError = null
+        mensajeConfirmacion = "Contraseña actualizada. Ya puedes iniciar sesión con la nueva"
+    }
 
     Column(
         modifier = Modifier
@@ -55,6 +79,23 @@ fun RecuperarPasswordScreen(onIrALogin: () -> Unit) {
             modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
         )
 
+        OutlinedTextField(
+            value = contrasenaNueva,
+            onValueChange = { contrasenaNueva = it },
+            label = { Text("Contraseña nueva") },
+            singleLine = true,
+            visualTransformation = PasswordVisualTransformation(),
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+        )
+
+        mensajeError?.let { error ->
+            MensajeAlerta(
+                mensaje = error,
+                tipo = TipoMensaje.ERROR,
+                modifier = Modifier.padding(top = 12.dp),
+            )
+        }
+
         mensajeConfirmacion?.let { mensaje ->
             MensajeAlerta(
                 mensaje = mensaje,
@@ -64,10 +105,10 @@ fun RecuperarPasswordScreen(onIrALogin: () -> Unit) {
         }
 
         Button(
-            onClick = { mensajeConfirmacion = "Instrucciones enviadas (simulado)" },
+            onClick = { cambiarContrasena() },
             modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
         ) {
-            Text("Enviar instrucciones")
+            Text("Cambiar contraseña")
         }
 
         Text(

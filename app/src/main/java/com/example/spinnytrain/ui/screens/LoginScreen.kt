@@ -32,7 +32,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.example.spinnytrain.R
 import com.example.spinnytrain.data.Usuario
-import com.example.spinnytrain.data.usuariosDemo
+import com.example.spinnytrain.data.local.BaseDeDatos
 import com.example.spinnytrain.ui.components.MensajeAlerta
 import com.example.spinnytrain.ui.components.TipoMensaje
 import com.example.spinnytrain.util.reproducirSonidoExito
@@ -61,8 +61,9 @@ fun LoginScreen(
             return
         }
 
-        val usuarioEncontrado = usuariosDemo.find { it.nombreUsuario == usuarioIngresado }
-        if (usuarioEncontrado == null || usuarioEncontrado.contrasena != contrasenaIngresada) {
+        val usuarioEncontrado = BaseDeDatos.usuarios
+            .buscarPorCredenciales(usuarioIngresado, contrasenaIngresada)
+        if (usuarioEncontrado == null) {
             mensajeError = "Usuario o contraseña incorrectos"
             vibrarPorContrasenaIncorrecta(contexto)
             return

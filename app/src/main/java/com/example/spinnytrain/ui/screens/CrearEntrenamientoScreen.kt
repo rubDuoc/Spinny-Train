@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.spinnytrain.data.BorradorDeEntrenamiento
+import com.example.spinnytrain.data.Entrenamiento
 import com.example.spinnytrain.data.Esquema
 import com.example.spinnytrain.data.RepositorioEntrenamientos
 import com.example.spinnytrain.ui.components.MensajeAlerta
@@ -44,13 +45,24 @@ import com.example.spinnytrain.ui.components.TipoMensaje
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CrearEntrenamientoScreen(onGuardado: () -> Unit, onVolver: () -> Unit) {
-    val borrador = remember { BorradorDeEntrenamiento() }
-    var nombre by remember { mutableStateOf("") }
-    var calentamiento by remember { mutableStateOf("") }
+fun CrearEntrenamientoScreen(
+    onGuardado: () -> Unit,
+    onVolver: () -> Unit,
+    entrenamientoAEditar: Entrenamiento? = null,
+) {
+    val borrador = remember {
+        if (entrenamientoAEditar == null) {
+            BorradorDeEntrenamiento()
+        } else {
+            BorradorDeEntrenamiento(entrenamientoAEditar)
+        }
+    }
+    var nombre by remember { mutableStateOf(borrador.nombre) }
+    var calentamiento by remember { mutableStateOf(borrador.calentamiento) }
     var nombreEsquema by remember { mutableStateOf("") }
     var descripcionEsquema by remember { mutableStateOf("") }
     var esquemas by remember { mutableStateOf(borrador.listarEsquemas()) }
+    val estaEditando = entrenamientoAEditar != null
     var avisoEsquema by remember { mutableStateOf<String?>(null) }
     var errores by remember { mutableStateOf<List<String>>(emptyList()) }
 
@@ -76,7 +88,11 @@ fun CrearEntrenamientoScreen(onGuardado: () -> Unit, onVolver: () -> Unit) {
         borrador.calentamiento = calentamiento
         errores = borrador.validar()
         if (errores.isEmpty()) {
-            RepositorioEntrenamientos.agregar(borrador.construir())
+            if (estaEditando) {
+                RepositorioEntrenamientos.actualizar(borrador.construir())
+            } else {
+                RepositorioEntrenamientos.agregar(borrador.construir())
+            }
             onGuardado()
         }
     }
@@ -84,7 +100,7 @@ fun CrearEntrenamientoScreen(onGuardado: () -> Unit, onVolver: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Nuevo entrenamiento") },
+                title = { Text(if (estaEditando) "Editar entrenamiento" else "Nuevo entrenamiento") },
                 navigationIcon = {
                     IconButton(onClick = onVolver) {
                         Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
@@ -186,7 +202,7 @@ fun CrearEntrenamientoScreen(onGuardado: () -> Unit, onVolver: () -> Unit) {
                     .fillMaxWidth()
                     .padding(top = 24.dp),
             ) {
-                Text("Guardar")
+                Text(if (estaEditando) "Guardar cambios" else "Guardar")
             }
         }
     }

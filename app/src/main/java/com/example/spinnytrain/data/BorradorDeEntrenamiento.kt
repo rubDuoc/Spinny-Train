@@ -9,11 +9,23 @@ interface Validable {
     fun validar(): List<String>
 }
 
-class BorradorDeEntrenamiento : Validable {
+class BorradorDeEntrenamiento() : Validable {
     var nombre = ""
     var calentamiento = ""
     private val esquemas = mutableListOf<Esquema>()
     private val nombresUsados = mutableSetOf<String>()
+    private var idOriginal = 0L
+    private var usuarioOriginal: Long? = null
+
+    constructor(entrenamiento: Entrenamiento) : this() {
+        nombre = entrenamiento.nombre
+        calentamiento = entrenamiento.calentamiento.descripcion
+        idOriginal = entrenamiento.id
+        usuarioOriginal = entrenamiento.usuarioId
+        entrenamiento.esquemas.forEach { esquema ->
+            agregarEsquema(esquema.nombre, esquema.descripcion)
+        }
+    }
 
     val cantidadDeEsquemas: Int
         get() = esquemas.size
@@ -47,5 +59,7 @@ class BorradorDeEntrenamiento : Validable {
         nombre = nombre.trim(),
         calentamiento = Calentamiento(calentamiento.trim(), MINUTOS_DE_CALENTAMIENTO),
         esquemas = esquemas.toList(),
+        id = idOriginal,
+        usuarioId = usuarioOriginal,
     )
 }

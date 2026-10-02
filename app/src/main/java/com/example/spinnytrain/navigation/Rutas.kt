@@ -6,11 +6,13 @@ object Rutas {
     const val RECUPERAR = "recuperar"
     const val PRINCIPAL = "principal"
     const val GOLPE_DETALLE = "golpeDetalle/{indice}"
-    const val ENTRENAMIENTO_DETALLE = "entrenamientoDetalle/{indice}"
+    const val ENTRENAMIENTO_DETALLE = "entrenamientoDetalle/{id}"
     const val CREAR_ENTRENAMIENTO = "crearEntrenamiento"
-    const val PLANIFICAR_SESION = "planificarSesion/{indice}"
+    const val EDITAR_ENTRENAMIENTO = "editarEntrenamiento/{id}"
+    const val PLANIFICAR_SESION = "planificarSesion/{id}"
 
     fun golpeDetalle(indice: Int) = "golpeDetalle/$indice"
-    fun entrenamientoDetalle(indice: Int) = "entrenamientoDetalle/$indice"
-    fun planificarSesion(indice: Int) = "planificarSesion/$indice"
+    fun entrenamientoDetalle(id: Long) = "entrenamientoDetalle/$id"
+    fun planificarSesion(id: Long) = "planificarSesion/$id"
+    fun editarEntrenamiento(id: Long) = "editarEntrenamiento/$id"
 }

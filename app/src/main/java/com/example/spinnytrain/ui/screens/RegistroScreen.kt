@@ -21,6 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.example.spinnytrain.data.local.BaseDeDatos
+import com.example.spinnytrain.data.validarRegistro
 import com.example.spinnytrain.ui.components.MensajeAlerta
 import com.example.spinnytrain.ui.components.TipoMensaje
 
@@ -32,6 +34,25 @@ fun RegistroScreen(onIrALogin: () -> Unit) {
     var correo by remember { mutableStateOf("") }
     var contrasena by remember { mutableStateOf("") }
     var mensajeConfirmacion by remember { mutableStateOf<String?>(null) }
+    var errores by remember { mutableStateOf<List<String>>(emptyList()) }
+
+    fun registrar() {
+        errores = validarRegistro(nombreUsuario, nombre, apellido, correo, contrasena)
+        if (errores.isNotEmpty()) {
+            mensajeConfirmacion = null
+            return
+        }
+
+        val idCreado = BaseDeDatos.usuarios.insertar(nombreUsuario, contrasena, nombre, apellido, correo)
+        if (idCreado == -1L) {
+            mensajeConfirmacion = null
+            errores = listOf("Ese nombre de usuario ya está registrado")
+            return
+        }
+
+        errores = emptyList()
+        mensajeConfirmacion = "Cuenta creada. Ya puedes iniciar sesión con $nombreUsuario"
+    }
 
     Column(
         modifier = Modifier
@@ -84,6 +105,14 @@ fun RegistroScreen(onIrALogin: () -> Unit) {
             modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
         )
 
+        if (errores.isNotEmpty()) {
+            MensajeAlerta(
+                mensaje = errores.joinToString(separator = "\n"),
+                tipo = TipoMensaje.ERROR,
+                modifier = Modifier.padding(top = 12.dp),
+            )
+        }
+
         mensajeConfirmacion?.let { mensaje ->
             MensajeAlerta(
                 mensaje = mensaje,
@@ -93,7 +122,7 @@ fun RegistroScreen(onIrALogin: () -> Unit) {
         }
 
         Button(
-            onClick = { mensajeConfirmacion = "Registro simulado, no se guardó ningún dato" },
+            onClick = { registrar() },
             modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
         ) {
             Text("Registrarme")
