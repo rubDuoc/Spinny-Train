@@ -11,5 +11,7 @@
 
 *.apk
 *.aab
+!/app/release/app-release.apk
+!/app/release/app-release.aab
 *.jks
 *.keystore
