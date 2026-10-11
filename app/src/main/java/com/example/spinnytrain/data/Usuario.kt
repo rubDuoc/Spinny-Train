@@ -27,9 +27,9 @@ data class UsuarioSemilla(
 }
 
 val usuariosDemo = listOf(
-    UsuarioSemilla("rspin", "1234", "Rubén", "Oyarzun"),
-    UsuarioSemilla("jperez", "abcd", "Juan", "Pérez"),
-    UsuarioSemilla("mgonzalez", "pass1", "María", "González"),
-    UsuarioSemilla("profe1", "coach2024", "Carlos", "Muñoz"),
-    UsuarioSemilla("alumno1", "pingpong", "Sofía", "Rojas"),
+    UsuarioSemilla("rspin", "Spin2024@", "Rubén", "Oyarzun"),
+    UsuarioSemilla("jperez", "Drive2024@", "Juan", "Pérez"),
+    UsuarioSemilla("mgonzalez", "Saque2024@", "María", "González"),
+    UsuarioSemilla("profe1", "Coach2024@", "Carlos", "Muñoz"),
+    UsuarioSemilla("alumno1", "Pingpong1@", "Sofía", "Rojas"),
 )

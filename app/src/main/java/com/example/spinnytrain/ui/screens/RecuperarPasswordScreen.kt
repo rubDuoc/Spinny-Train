@@ -22,7 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import com.example.spinnytrain.data.LARGO_MINIMO_CONTRASENA
+import com.example.spinnytrain.data.erroresDeContrasena
 import com.example.spinnytrain.data.local.BaseDeDatos
 import com.example.spinnytrain.ui.components.MensajeAlerta
 import com.example.spinnytrain.ui.components.TipoMensaje
@@ -36,9 +36,10 @@ fun RecuperarPasswordScreen(onIrALogin: () -> Unit) {
     var mensajeError by remember { mutableStateOf<String?>(null) }
 
     fun cambiarContrasena() {
-        if (contrasenaNueva.length < LARGO_MINIMO_CONTRASENA) {
+        val requisitos = erroresDeContrasena(contrasenaNueva)
+        if (requisitos.isNotEmpty()) {
             mensajeConfirmacion = null
-            mensajeError = "La contraseña debe tener al menos $LARGO_MINIMO_CONTRASENA caracteres"
+            mensajeError = requisitos.joinToString(separator = "\n")
             return
         }
 
